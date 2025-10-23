@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-header">Cadastrar Interno</div>
+      <div class="card-body">
+        <form action="/cadastrar_interno" method="post">
+          <div class="mb-2">
+            <label class="form-label">Nome</label>
+            <input class="form-control" name="nome" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Identificação</label>
+            <input class="form-control" name="identificacao" required>
+          </div>
+          <button class="btn btn-primary">Cadastrar</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Cadastrar Visitante</div>
+      <div class="card-body">
+        <form action="/cadastrar_visitante" method="post">
+          <div class="mb-2">
+            <label class="form-label">Nome</label>
+            <input class="form-control" name="nome" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Identificação</label>
+            <input class="form-control" name="identificacao" required>
+          </div>
+          <button class="btn btn-success">Cadastrar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">Listas</div>
+      <div class="card-body">
+        <h6>Internos</h6>
+        <ul class="list-group mb-3">
+          {% for i in internos %}
+            <li class="list-group-item">{{ i[0] }} - {{ i[1] }} ({{ i[2] }})</li>
+          {% else %}
+            <li class="list-group-item">Nenhum interno cadastrado</li>
+          {% endfor %}
+        </ul>
+
+        <h6>Visitantes</h6>
+        <ul class="list-group">
+          {% for v in visitantes %}
+            <li class="list-group-item">{{ v[0] }} - {{ v[1] }} ({{ v[2] }})</li>
+          {% else %}
+            <li class="list-group-item">Nenhum visitante cadastrado</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

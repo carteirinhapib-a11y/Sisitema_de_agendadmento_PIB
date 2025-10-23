@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="card-header">Agendar Visita</div>
+  <div class="card-body">
+    <form action="/agendar" method="post">
+      <div class="mb-2">
+        <label class="form-label">Interno</label>
+        <select class="form-select" name="interno_id" required>
+          {% for i in internos %}
+            <option value="{{ i[0] }}">{{ i[1] }} ({{ i[2] }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="mb-2">
+        <label class="form-label">Visitante</label>
+        <select class="form-select" name="visitante_id" required>
+          {% for v in visitantes %}
+            <option value="{{ v[0] }}">{{ v[1] }} ({{ v[2] }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="mb-2">
+        <label class="form-label">Data</label>
+        <input type="date" class="form-control" name="data_visita" required>
+      </div>
+      <div class="mb-2">
+        <label class="form-label">Tipo de Visita</label>
+        <select class="form-select" name="tipo_visita" required>
+          <option value="presencial">Presencial</option>
+          <option value="videochamada">Vídeo Chamada</option>
+          <option value="intima">Íntima</option>
+        </select>
+      </div>
+      <button class="btn btn-primary">Agendar</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

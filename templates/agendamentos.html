@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="card-header">Agendamentos</div>
+  <div class="card-body">
+    <table class="table">
+      <thead><tr><th>ID</th><th>Interno</th><th>Visitante</th><th>Data</th><th>Tipo</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for a in agendamentos %}
+          <tr>
+            <td>{{ a[0] }}</td>
+            <td>{{ a[1] }}</td>
+            <td>{{ a[2] }}</td>
+            <td>{{ a[3] }}</td>
+            <td>{{ a[4] }}</td>
+            <td>{{ a[5] }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6">Nenhum agendamento.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
